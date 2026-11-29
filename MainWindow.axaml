@@ -318,6 +318,11 @@
                                           Content="buh??"
                                           IsChecked="False"
                                           Margin="20, 0, 20, 10"/>
+                                <Button Content="Check for updates"
+                                        FontSize="20"
+                                        TextElement.Foreground="White"
+                                        Click="CheckForUpdates"
+                                        Margin="20, 0, 20, 10"/>
                             </StackPanel>
                         </ScrollViewer>
                     </Grid>

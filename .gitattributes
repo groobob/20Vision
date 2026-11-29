@@ -1,2 +1,22 @@
-# Auto detect text files and perform LF normalization
+# Default: let Git normalize line endings for text files
 * text=auto
+
+# Signed update files: store byte-for-byte, never touch line endings
+appcast.xml -text
+appcast.xml.signature -text
+
+# Windows-specific files keep CRLF
+*.sln     text eol=crlf
+*.csproj  text eol=crlf
+*.bat     text eol=crlf
+*.cmd     text eol=crlf
+*.ps1     text eol=crlf
+*.iss     text eol=crlf
+
+# Binaries: never diff or convert
+*.png  binary
+*.jpg  binary
+*.ico  binary
+*.exe  binary
+*.dll  binary
+*.zip  binary

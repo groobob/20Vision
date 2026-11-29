@@ -126,26 +126,33 @@ public partial class MainWindow : Window
         displayAlertTimerCheck.IsChecked = settings.displayAlertTimer;
         intrusiveAlertCheck.IsChecked = settings.intrusiveAlert;
         buhCheck.IsChecked = settings.buh;
+
+        if (IsStartupEnabled()) UpdateStartup(true);
     }
 
     private void AutoUpdateCheck()
     {
-        var iconUri = new Uri("avares://20Vision/Assets/20vision.ico");
-        var icon = new Avalonia.Controls.WindowIcon(AssetLoader.Open(iconUri));
+        var icon = new WindowIcon(AssetLoader.Open(new Uri("avares://20Vision/Assets/20vision.ico")));
 
-        sparkle = new SparkleUpdater("https://raw.githubusercontent.com/groobob/20Vision/main/appcast.xml",
-                  new Ed25519Checker(SecurityMode.OnlyVerifySoftwareDownloads, "wklyTod/JLLvCTtXabnaZDqtEQOeii5BT46nxJQB1d8="))
+        sparkle = new SparkleUpdater(
+            "https://raw.githubusercontent.com/groobob/20Vision/main/appcast.xml",
+            new Ed25519Checker(SecurityMode.Strict, "wklyTod/JLLvCTtXabnaZDqtEQOeii5BT46nxJQB1d8="))
         {
             UIFactory = new NetSparkleUpdater.UI.Avalonia.UIFactory(icon),
             RelaunchAfterUpdate = true,
+            CustomInstallerArguments = "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
         };
 
+        sparkle.UpdateDetected += (s, args) =>
+            Debug.WriteLine($"Update detected: {args.LatestVersion}");
+
         sparkle.StartLoop(true);
+    }
 
-        //sparkle.LogWriter = new LogWriter(LogWriterOutputMode.Console);
-
-        sparkle.UpdateDetected += (sender, args) =>
-        Console.WriteLine($"Update detected: {args.LatestVersion}");
+    private void CheckForUpdates(object? sender, RoutedEventArgs e)
+    {
+        DisableSettingsMenu();
+        sparkle.CheckForUpdatesAtUserRequest();
     }
 
     private void WelcomeTutorial()
@@ -421,6 +428,13 @@ public partial class MainWindow : Window
             // & ~WS_EX_APPWINDOW makes sure it doesn't appear in taskbar
             SetWindowLong(handle.Value, GWL_EXSTYLE, style | WS_EX_TOOLWINDOW);
         };
+    }
+
+    private void DisableSettingsMenu()
+    {
+        SetClickThrough(true);
+        settingsMenu.IsVisible = false;
+        versionText.IsVisible = false;
     }
 
     private void DisableSettingsMenu(object? sender, RoutedEventArgs e)
