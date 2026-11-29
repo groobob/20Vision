@@ -13,6 +13,7 @@
 		<Version>1.1</Version>
 		<AssemblyVersion>1.1</AssemblyVersion>
 		<AssemblyTitle>20Vision</AssemblyTitle>
+		<IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
 	</PropertyGroup>
   <ItemGroup>
     <None Remove="Assets\20vision.ico" />
