@@ -140,11 +140,10 @@ public partial class MainWindow : Window
         {
             UIFactory = new NetSparkleUpdater.UI.Avalonia.UIFactory(icon),
             RelaunchAfterUpdate = true,
-            CustomInstallerArguments = "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
+            TmpDownloadFilePath = Path.Combine(Path.GetTempPath(), "20VisionUpdate"),
+            CheckServerFileName = false,
+            CustomInstallerArguments = "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART"
         };
-
-        sparkle.UpdateDetected += (s, args) =>
-            Debug.WriteLine($"Update detected: {args.LatestVersion}");
 
         sparkle.StartLoop(true);
     }

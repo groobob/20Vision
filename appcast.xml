@@ -9,7 +9,7 @@
       <pubDate>Sun, 29 Nov 2026 16:43:56 -05:00</pubDate>
       <sparkle:version>1.1</sparkle:version>
       <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
-      <enclosure url="https://github.com/groobob/20Vision/releases/download/v1.1/20Vision-v1.1-setup-win-x64.exe" sparkle:version="1.1" sparkle:shortVersionString="1.1" length="35263686" sparkle:os="windows" type="application/x-msdos-program" sparkle:criticalUpdate="false" sparkle:signature="3QCRPW5W9I09L9RIpue/o3Am/AlopeYO6voJUdd/dtVYyZDUlKQ5LZ2lolX7+9yXVdWIo9mAAhyFQmFzPam5AA==" />
+      <enclosure url="https://github.com/groobob/20Vision/releases/download/v1.1/20Vision-v1.1-setup-win-x64.exe" sparkle:version="1.1" sparkle:shortVersionString="1.1" length="35255009" sparkle:os="windows" type="application/x-msdos-program" sparkle:criticalUpdate="false" sparkle:signature="4hdNC2gEOJ5JUpFvlFHhjm9O2Z6zjOepZ4StShAIjOwE4M+H+xuP4i5pfRfsFmZkito1DpMVjD9PnE+JzeD2BQ==" />
     </item>
   </channel>
 </rss>
