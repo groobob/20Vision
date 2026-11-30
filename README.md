@@ -6,10 +6,11 @@ The 20-20-20 rule is a common rule that eye doctors recommend to patients to tak
 - Minor alert customization: intrusive alert, alert duration counter
 - Running app on startup
 - Option saving between different runs and installations of the app
+- First time launch tutorial
+- Automatic updating
 - buh
 
 ### Planned Updates
-- First time launch screen
 - Linux support
 - Mac support
 - Polished UI
@@ -17,7 +18,6 @@ The 20-20-20 rule is a common rule that eye doctors recommend to patients to tak
 
 ### Installation
 - **Installer**: Download and run `20Vision-vx.x-setup-win-x64.exe`
-- **Portable**: Download and extract `20Vision-vx.x-portable-win-x64.zip` and run `20Vision.exe`
 - On startup, the app will be minimized to the taskbar tray
 - Right-click the icon to access the settings, where you will be able to change properties of the app|
 
